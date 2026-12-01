@@ -134,11 +134,11 @@ button { font: inherit; color: inherit; }
 /* ---------- hero ---------- */
 .hero { padding-top: clamp(36px, 6vw, 84px); overflow-x: clip; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 76px); align-items: center; }
-.who { display: flex; align-items: center; gap: 14px; }
-.who img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line-2); }
-.who b { display: block; font: 600 15.5px/1.3 var(--text); }
-.who span span { display: block; font-size: 14px; line-height: 1.4; color: var(--ink-3); }
-h1 { margin-top: 26px; font-size: clamp(46px, 6.6vw, 94px); font-weight: 700; line-height: .93; letter-spacing: -.042em; }
+.who { display: flex; align-items: center; gap: 20px; }
+.who img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--gold); }
+.who b { display: block; font: 600 19px/1.3 var(--text); }
+.who span span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.4; color: var(--ink-3); }
+h1 { margin-top: 30px; font-size: clamp(46px, 6.6vw, 94px); font-weight: 700; line-height: .93; letter-spacing: -.042em; }
 .thesis { margin-top: 28px; max-width: 27em; font: 500 clamp(19px, 1.75vw, 23px)/1.42 var(--text); color: var(--ink); }
 .more { margin-top: 14px; max-width: 34em; font-size: 16.5px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
@@ -185,6 +185,7 @@ h1 { margin-top: 26px; font-size: clamp(46px, 6.6vw, 94px); font-weight: 700; li
 .sec.night { border-top-color: transparent; }
 .split { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: clamp(40px, 5vw, 76px); align-items: start; }
 .rail { position: sticky; top: calc(var(--nav-h) + 28px); }
+.rail .portrait { width: 176px; height: 176px; margin-bottom: 24px; border-radius: 24px; object-fit: cover; box-shadow: 0 0 0 1px var(--line-2), var(--shadow); }
 .rail .app { width: 52px; height: 52px; margin-bottom: 18px; border-radius: 13px; box-shadow: 0 0 0 1px var(--line); }
 .rail h2 { margin-top: 10px; font-size: clamp(31px, 3vw, 40px); font-weight: 700; line-height: 1.03; letter-spacing: -.032em; }
 .rail .say { margin-top: 16px; font-size: 16px; }
@@ -417,8 +418,9 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
 }
 @media (max-height: 620px) { .rail { position: static; } }
 @media (min-width: 901px) and (max-height: 760px) {
-  .hero { padding-top: 40px; }
-  h1 { margin-top: 20px; font-size: clamp(46px, 5.6vw, 78px); }
+  .hero { padding-top: 34px; }
+  .who img { width: 80px; height: 80px; }
+  h1 { margin-top: 20px; font-size: clamp(46px, 5.4vw, 74px); }
   .thesis { margin-top: 20px; }
   .actions { margin-top: 24px; }
 }
@@ -434,6 +436,10 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .brand span { display: none; }
+  .who { gap: 16px; }
+  .who img { width: 84px; height: 84px; }
+  .who b { font-size: 17px; }
+  .who span span { font-size: 14px; }
   .btn { flex: 1 1 100%; justify-content: center; }
   .stack .card { border-width: 4px; border-radius: 16px; }
   .play { width: 60px; height: 60px; margin: -30px 0 0 -30px; font-size: 24px; }
@@ -496,8 +502,8 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
       <button type="button" data-set="tr" aria-pressed="false">TR</button>
     </div>
     <button type="button" class="icon-btn" id="theme" aria-label="Light theme" aria-pressed="false"><svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg></button>
-    <a class="cv-btn" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
-    <a class="cv-btn" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
+    <a class="cv-btn" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
+    <a class="cv-btn" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
     <button type="button" class="icon-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg class="ic m"><use href="#i-menu"/></svg><svg class="ic x"><use href="#i-x"/></svg></button>
   </div>
 </header>
@@ -509,7 +515,7 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="who">
-          <img src="assets/foto.jpg?v=2" alt="" width="56" height="56">
+          <img src="assets/foto.jpg?v=2" alt="Mehmet Taha Özcan" width="104" height="104">
           <span><b>Senior Unity Developer</b><span lang="en">Yozgat, Türkiye · remote, open to relocation</span><span lang="tr">Yozgat · uzaktan çalışma, taşınmaya açık</span></span>
         </p>
         <h1>Mehmet Taha Özcan</h1>
@@ -518,8 +524,8 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
         <p class="more" lang="en">Working with Unity since 2016, professionally since 2020. My latest game, <b>Lane Defense: Element Odyssey</b>, is live on Google Play. In a team of three, I wrote all of its code.</p>
         <p class="more" lang="tr">2016'dan beri Unity ile çalışıyorum, 2020'den beri profesyonel olarak oyun geliştiriyorum. Son oyunum <b>Lane Defense: Element Odyssey</b> Google Play'de yayında. Üç kişilik ekipte kodun tamamını ben yazdım.</p>
         <div class="actions">
-          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
-          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
+          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
+          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.DTeam.ElementalLaneDefense" target="_blank" rel="noopener"><span lang="en">The game on Google Play</span><span lang="tr">Oyun Google Play'de</span><svg class="ic"><use href="#i-ext"/></svg></a>
         </div>
         <p class="reach">
@@ -975,13 +981,14 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
 <section class="sec" id="about">
   <div class="wrap split">
     <aside class="rail">
+      <img class="portrait" src="assets/portrait.jpg" alt="Mehmet Taha Özcan" width="176" height="176" loading="lazy">
       <p class="label"><span lang="en">BACKGROUND</span><span lang="tr">GEÇMİŞ</span></p>
       <h2><span lang="en">Experience</span><span lang="tr">Deneyim</span></h2>
       <p class="say" lang="en">Unity since 2016, professional game development since 2020. The full history is in the CV.</p>
       <p class="say" lang="tr">2016'dan beri Unity, 2020'den beri profesyonel oyun geliştirme. Ayrıntılı geçmiş CV'de.</p>
       <p class="rail-links">
-        <a class="tlink" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>Download CV (PDF)</a>
-        <a class="tlink" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir (PDF)</a>
+        <a class="tlink" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>Download CV (PDF)</a>
+        <a class="tlink" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir (PDF)</a>
       </p>
     </aside>
     <div class="body">
@@ -996,8 +1003,8 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
           <p lang="en">Taught gameplay programming, game mechanics and UI systems; mentored students one-to-one.</p>
           <p lang="tr">Oynanış programlama, oyun mekanikleri, UI sistemleri üzerine ders verdim; öğrencilere birebir mentorluk yaptım.</p></article>
         <article><time>2022 – 2023</time><h4>Game Developer <span class="org">· Limerence Software, Denizli</span></h4>
-          <p lang="en">Built gameplay systems for the studio's hypercasual and casual mobile games, which were released on the stores; also worked on VR projects.</p>
-          <p lang="tr">Stüdyo ekibinde, mağazalarda yayınlanan hypercasual ve casual mobil oyunların oynanış sistemlerini geliştirdim; VR projelerinde de görev aldım.</p></article>
+          <p lang="en">Built gameplay systems for the studio's hypercasual and casual games, which were released on the stores; also worked on VR projects.</p>
+          <p lang="tr">Stüdyo ekibinde, mağazalarda yayınlanan hypercasual ve casual oyunların oynanış sistemlerini geliştirdim; VR projelerinde de görev aldım.</p></article>
         <article><time>2020 – 2022</time><h4>Game Developer <span class="org">· FMC Game Studio</span></h4>
           <p lang="en">All programming for the mobile game Gate Hunter in a two-person team; released in 2022. Every system was written without third-party plugins.</p>
           <p lang="tr">İki kişilik ekipte Gate Hunter mobil oyununun tüm programlamasını yaptım; oyun 2022'de yayınlandı. Sistemlerin tamamı hazır eklenti kullanılmadan yazıldı.</p></article>
@@ -1036,8 +1043,8 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
           <button type="button" class="copy" data-copy="mehmettaha.gamedev@gmail.com"><svg class="ic"><use href="#i-copy"/></svg><span class="idle"><span lang="en">Copy</span><span lang="tr">Kopyala</span></span><span class="done"><span lang="en">Copied</span><span lang="tr">Kopyalandı</span></span></button>
         </p>
         <div class="actions">
-          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
-          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
+          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
+          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=3" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
           <a class="btn" href="https://github.com/MtOzcan" target="_blank" rel="noopener"><svg class="ic f"><use href="#i-gh"/></svg>GitHub</a>
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.DTeam.ElementalLaneDefense" target="_blank" rel="noopener">Google Play<svg class="ic"><use href="#i-ext"/></svg></a>
         </div>
