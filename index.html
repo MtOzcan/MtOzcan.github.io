@@ -17,18 +17,17 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c121d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0c121d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-/* A fresh visit always opens in English; ?lang=tr is the only override. Theme follows the system unless the visitor chose one. */
+/* A fresh visit always opens in English and in the dark theme; ?lang=tr and ?theme=light are the only overrides. */
 (function () {
   var d = document.documentElement, s = location.search, m;
   m = /[?&]lang=(tr|en)/.exec(s); d.dataset.lang = m ? m[1] : 'en'; d.lang = d.dataset.lang;
   m = /[?&]theme=(dark|light)/.exec(s);
-  try { var t = m ? m[1] : localStorage.getItem('theme'); if (t === 'dark' || t === 'light') d.dataset.theme = t; } catch (e) {}
+  if (m && m[1] === 'light') d.dataset.theme = 'light';
 })();
 </script>
 <style>
@@ -43,51 +42,40 @@
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/plex-mono-600-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 /* Layout: a sticky project rail (title, status, facts) beside a wide evidence column.
    Cool paper and navy ink, cobalt for interaction, the game's gold only for primary actions. */
+/* The page always opens dark. Light is a visitor's choice for the current visit only. */
 :root {
-  --bg: #f4f6f9; --band: #ffffff; --surface: #ffffff; --sunk: #e9edf3;
-  --ink: #0b1424; --ink-2: #36425a; --ink-3: #5d6a80;
-  --line: #d9dfe8; --line-2: #bcc6d4;
-  --accent: #1a4fd6; --accent-soft: #e5ecff;
-  --gold: #f5b82e; --gold-ink: #1c1400;
-  --live: #0b8f5f;
-  --shadow: 0 1px 2px rgba(11, 20, 36, .06), 0 22px 44px -22px rgba(11, 20, 36, .34);
-  --display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --text: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
-  --wrap: 1360px; --rail: 320px; --nav-h: 64px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c121d; --band: #0f1724; --surface: #141d2e; --sunk: #182236;
-    --ink: #edf2f9; --ink-2: #bcc7d8; --ink-3: #8a97ad;
-    --line: #223049; --line-2: #354663;
-    --accent: #8fb0ff; --accent-soft: #17254a;
-    --live: #34d399;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 22px 44px -22px rgba(0, 0, 0, .8);
-    color-scheme: dark;
-  }
-  :root:not([data-theme="light"]) .night { --bg: #070b13; --surface: #0f1726; --sunk: #121c2e; --line: #1b2740; }
-}
-:root[data-theme="dark"] {
   --bg: #0c121d; --band: #0f1724; --surface: #141d2e; --sunk: #182236;
   --ink: #edf2f9; --ink-2: #bcc7d8; --ink-3: #8a97ad;
   --line: #223049; --line-2: #354663;
   --accent: #8fb0ff; --accent-soft: #17254a;
+  --gold: #f5b82e; --gold-ink: #1c1400;
   --live: #34d399;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 22px 44px -22px rgba(0, 0, 0, .8);
+  --display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --text: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+  --wrap: 1360px; --rail: 320px; --nav-h: 64px;
   color-scheme: dark;
 }
+:root[data-theme="light"] {
+  --bg: #f4f6f9; --band: #ffffff; --surface: #ffffff; --sunk: #e9edf3;
+  --ink: #0b1424; --ink-2: #36425a; --ink-3: #5d6a80;
+  --line: #d9dfe8; --line-2: #bcc6d4;
+  --accent: #1a4fd6; --accent-soft: #e5ecff;
+  --live: #0b8f5f;
+  --shadow: 0 1px 2px rgba(11, 20, 36, .06), 0 22px 44px -22px rgba(11, 20, 36, .34);
+  color-scheme: light;
+}
 .night {
-  --bg: #0a101c; --band: #0a101c; --surface: #121b2c; --sunk: #17223a;
+  --bg: #070b13; --band: #070b13; --surface: #0f1726; --sunk: #121c2e;
   --ink: #edf2f9; --ink-2: #b9c4d6; --ink-3: #8a97ad;
-  --line: #1f2c44; --line-2: #33435f;
+  --line: #1b2740; --line-2: #33435f;
   --accent: #8fb0ff; --accent-soft: #16233f;
   --live: #34d399;
   --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 22px 44px -22px rgba(0, 0, 0, .8);
   background: var(--bg); color: var(--ink-2);
 }
-:root[data-theme="dark"] .night { --bg: #070b13; --surface: #0f1726; --sunk: #121c2e; --line: #1b2740; }
+:root[data-theme="light"] .night { --bg: #0a101c; --band: #0a101c; --surface: #121b2c; --sunk: #17223a; --line: #1f2c44; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 24px); -webkit-text-size-adjust: 100%; }
@@ -125,9 +113,9 @@ button { font: inherit; color: inherit; }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(11, 20, 36, .16); }
 .icon-btn { display: grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--ink-2); cursor: pointer; font-size: 17px; }
 .icon-btn:hover { border-color: var(--line-2); color: var(--ink); }
-#theme .sun { display: none; }
-[data-mode="dark"] #theme .sun { display: block; }
-[data-mode="dark"] #theme .moon { display: none; }
+#theme .moon { display: none; }
+[data-mode="light"] #theme .moon { display: block; }
+[data-mode="light"] #theme .sun { display: none; }
 .cv-btn { display: inline-flex; align-items: center; gap: 7px; flex: none; height: 38px; padding: 0 14px; border-radius: 10px; background: var(--ink); color: var(--bg); font: 600 14px/1 var(--text); text-decoration: none; }
 .cv-btn:hover { opacity: .88; }
 #menu { display: none; }
@@ -507,9 +495,9 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
       <button type="button" data-set="en" aria-pressed="true">EN</button>
       <button type="button" data-set="tr" aria-pressed="false">TR</button>
     </div>
-    <button type="button" class="icon-btn" id="theme" aria-label="Dark theme" aria-pressed="false"><svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg></button>
-    <a class="cv-btn" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
-    <a class="cv-btn" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
+    <button type="button" class="icon-btn" id="theme" aria-label="Light theme" aria-pressed="false"><svg class="ic moon"><use href="#i-moon"/></svg><svg class="ic sun"><use href="#i-sun"/></svg></button>
+    <a class="cv-btn" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
+    <a class="cv-btn" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV</a>
     <button type="button" class="icon-btn" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg class="ic m"><use href="#i-menu"/></svg><svg class="ic x"><use href="#i-x"/></svg></button>
   </div>
 </header>
@@ -521,7 +509,7 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="who">
-          <img src="assets/foto.jpg" alt="" width="56" height="56">
+          <img src="assets/foto.jpg?v=2" alt="" width="56" height="56">
           <span><b>Senior Unity Developer</b><span lang="en">Yozgat, Türkiye · remote, open to relocation</span><span lang="tr">Yozgat · uzaktan çalışma, taşınmaya açık</span></span>
         </p>
         <h1>Mehmet Taha Özcan</h1>
@@ -530,8 +518,8 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
         <p class="more" lang="en">Working with Unity since 2016, professionally since 2020. My latest game, <b>Lane Defense: Element Odyssey</b>, is live on Google Play. In a team of three, I wrote all of its code.</p>
         <p class="more" lang="tr">2016'dan beri Unity ile çalışıyorum, 2020'den beri profesyonel olarak oyun geliştiriyorum. Son oyunum <b>Lane Defense: Element Odyssey</b> Google Play'de yayında. Üç kişilik ekipte kodun tamamını ben yazdım.</p>
         <div class="actions">
-          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
-          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
+          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
+          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.DTeam.ElementalLaneDefense" target="_blank" rel="noopener"><span lang="en">The game on Google Play</span><span lang="tr">Oyun Google Play'de</span><svg class="ic"><use href="#i-ext"/></svg></a>
         </div>
         <p class="reach">
@@ -540,7 +528,7 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
         </p>
       </div>
       <div class="stack">
-        <span class="card c1" aria-hidden="true"><img src="assets/shot-commander.jpg" alt="" width="850" height="680"></span>
+        <span class="card c1" aria-hidden="true"><img src="assets/shot-commander.jpg?v=2" alt="" width="850" height="680"></span>
         <span class="card c2" aria-hidden="true"><img src="assets/shot-siege.jpg" alt="" width="988" height="790"></span>
         <a class="card c3" href="https://www.youtube.com/watch?v=QquPSWPvbn4" target="_blank" rel="noopener" data-trailer>
           <img src="assets/shot-hub.jpg" alt="Lane Defense: Element Odyssey" width="988" height="790" fetchpriority="high">
@@ -592,7 +580,7 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
       <h3><span lang="en">SCREENS FROM THE SYSTEMS I BUILT</span><span lang="tr">YAZDIĞIM SİSTEMLERDEN EKRANLAR</span></h3>
       <div class="viewer" data-viewer>
         <div class="stage" id="lane-screen" role="tabpanel">
-          <img src="assets/ui-draft.jpg" alt="In-match draft" width="1600" height="685">
+          <img src="assets/screen-draft.jpg" alt="In-match draft" width="1600" height="685">
           <button type="button" class="prev" aria-label="Previous screen"><svg class="ic"><use href="#i-prev"/></svg></button>
           <button type="button" class="next" aria-label="Next screen"><svg class="ic"><use href="#i-next"/></svg></button>
           <button type="button" class="zoom" aria-label="Enlarge"><svg class="ic"><use href="#i-zoom"/></svg></button>
@@ -602,7 +590,7 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
           <span class="vcount">1 / 7</span>
         </div>
         <div class="thumbs" role="tablist" aria-label="Screens">
-          <button type="button" role="tab" aria-controls="lane-screen" aria-selected="true" data-src="assets/ui-draft.jpg"><img src="assets/t-draft.jpg" alt="" width="320" height="137"><span>Draft</span>
+          <button type="button" role="tab" aria-controls="lane-screen" aria-selected="true" data-src="assets/screen-draft.jpg"><img src="assets/t-draft.jpg" alt="" width="320" height="137"><span>Draft</span>
             <span class="vdata" hidden><b><span lang="en">In-match draft</span><span lang="tr">Maç içi draft</span></b><span lang="en">Pick one of three cards mid-battle, with a reroll and a pick timer. All 95 cards share one effect system, and every value comes from config.</span><span lang="tr">Savaş sırasında üç karttan biri seçilir; yenileme hakkı ve seçim süresi vardır. 95 kartın tamamı tek bir efekt sistemini paylaşır, bütün değerler yapılandırmadan gelir.</span></span></button>
           <button type="button" role="tab" aria-controls="lane-screen" aria-selected="false" tabindex="-1" data-src="assets/ui-prebattle.jpg"><img src="assets/t-prebattle.jpg" alt="" width="320" height="136" loading="lazy"><span><span lang="en">Pre-battle</span><span lang="tr">Savaş öncesi</span></span>
             <span class="vdata" hidden><b><span lang="en">Pre-battle</span><span lang="tr">Savaş öncesi</span></b><span lang="en">Both teams side by side before the match, each with its active synergy buffs.</span><span lang="tr">Maç başlamadan önce iki takım, etkin sinerji bonuslarıyla yan yana gösterilir.</span></span></button>
@@ -610,7 +598,7 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
             <span class="vdata" hidden><b><span lang="en">Heroes and team</span><span lang="tr">Kahramanlar ve takım</span></b><span lang="en">Six team slots from Commander to Rookie, hero stats, equip and upgrade.</span><span lang="tr">Komutandan çaylağa altı takım yuvası, kahraman istatistikleri, kuşanma, yükseltme.</span></span></button>
           <button type="button" role="tab" aria-controls="lane-screen" aria-selected="false" tabindex="-1" data-src="assets/ui-upgrade.jpg"><img src="assets/t-upgrade.jpg" alt="" width="320" height="137" loading="lazy"><span><span lang="en">Upgrades</span><span lang="tr">Yükseltme</span></span>
             <span class="vdata" hidden><b><span lang="en">Upgrades</span><span lang="tr">Yükseltme</span></b><span lang="en">Heroes are upgraded at the forge with upgrade stones and gold.</span><span lang="tr">Kahramanlar demirci ocağında yükseltme taşları ve altınla güçlendirilir.</span></span></button>
-          <button type="button" role="tab" aria-controls="lane-screen" aria-selected="false" tabindex="-1" data-src="assets/ui-shop.jpg"><img src="assets/t-shop.jpg" alt="" width="320" height="137" loading="lazy"><span><span lang="en">Shop</span><span lang="tr">Mağaza</span></span>
+          <button type="button" role="tab" aria-controls="lane-screen" aria-selected="false" tabindex="-1" data-src="assets/screen-shop.jpg"><img src="assets/t-shop.jpg" alt="" width="320" height="137" loading="lazy"><span><span lang="en">Shop</span><span lang="tr">Mağaza</span></span>
             <span class="vdata" hidden><b><span lang="en">Shop</span><span lang="tr">Mağaza</span></b><span lang="en">Gold packs in the shop. Purchases run through Unity IAP and are validated on the server.</span><span lang="tr">Mağazadaki altın paketleri. Satın almalar Unity IAP üzerinden yapılır, sunucuda doğrulanır.</span></span></button>
           <button type="button" role="tab" aria-controls="lane-screen" aria-selected="false" tabindex="-1" data-src="assets/ui-tower.jpg"><img src="assets/t-tower.jpg" alt="" width="320" height="137" loading="lazy"><span><span lang="en">Tower</span><span lang="tr">Kule</span></span>
             <span class="vdata" hidden><b><span lang="en">Tower mode</span><span lang="tr">Kule modu</span></b><span lang="en">A floor-by-floor mode with its own reward on every floor.</span><span lang="tr">Kat kat ilerleyen mod; her katın kendi ödülü var.</span></span></button>
@@ -664,7 +652,7 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
       <div class="bento" data-gallery>
         <a class="big" data-shot href="assets/shot-battle.jpg"><img loading="lazy" src="assets/shot-battle.jpg" alt="" width="988" height="790"><span class="cap"><span lang="en">Lane battle with live wave economy</span><span lang="tr">Şerit savaşı ve canlı dalga ekonomisi</span></span></a>
         <a data-shot href="assets/shot-hub.jpg"><img loading="lazy" src="assets/shot-hub.jpg" alt="" width="988" height="790"><span class="cap"><span lang="en">Hub: shop, forge, tower, arena</span><span lang="tr">Ana üs: mağaza, demirci, kule, arena</span></span></a>
-        <a data-shot href="assets/shot-commander.jpg"><img loading="lazy" src="assets/shot-commander.jpg" alt="" width="850" height="680"><span class="cap"><span lang="en">Commander selection</span><span lang="tr">Komutan seçimi</span></span></a>
+        <a data-shot href="assets/shot-commander.jpg?v=2"><img loading="lazy" src="assets/shot-commander.jpg?v=2" alt="" width="850" height="680"><span class="cap"><span lang="en">Commander selection</span><span lang="tr">Komutan seçimi</span></span></a>
         <a data-shot href="assets/shot-volcano.jpg"><img loading="lazy" src="assets/shot-volcano.jpg" alt="" width="985" height="788"><span class="cap"><span lang="en">Open-world campaign: volcanic region</span><span lang="tr">Açık dünya kampanyası: volkanik bölge</span></span></a>
         <a data-shot href="assets/shot-chest.jpg"><img loading="lazy" src="assets/shot-chest.jpg" alt="" width="986" height="789"><span class="cap"><span lang="en">Chest opening</span><span lang="tr">Sandık açılışı</span></span></a>
         <a data-shot href="assets/shot-siege.jpg"><img loading="lazy" src="assets/shot-siege.jpg" alt="" width="988" height="790"><span class="cap"><span lang="en">Draft cards and tier upgrades in battle</span><span lang="tr">Savaşta draft kartları ve kademe yükseltme</span></span></a>
@@ -992,8 +980,8 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
       <p class="say" lang="en">Unity since 2016, professional game development since 2020. The full history is in the CV.</p>
       <p class="say" lang="tr">2016'dan beri Unity, 2020'den beri profesyonel oyun geliştirme. Ayrıntılı geçmiş CV'de.</p>
       <p class="rail-links">
-        <a class="tlink" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf" download><svg class="ic"><use href="#i-down"/></svg>Download CV (PDF)</a>
-        <a class="tlink" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir (PDF)</a>
+        <a class="tlink" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>Download CV (PDF)</a>
+        <a class="tlink" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir (PDF)</a>
       </p>
     </aside>
     <div class="body">
@@ -1048,8 +1036,8 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
           <button type="button" class="copy" data-copy="mehmettaha.gamedev@gmail.com"><svg class="ic"><use href="#i-copy"/></svg><span class="idle"><span lang="en">Copy</span><span lang="tr">Kopyala</span></span><span class="done"><span lang="en">Copied</span><span lang="tr">Kopyalandı</span></span></button>
         </p>
         <div class="actions">
-          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
-          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
+          <a class="btn primary" lang="en" href="assets/Mehmet_Taha_Ozcan_CV_EN.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>Download CV</a>
+          <a class="btn primary" lang="tr" href="assets/Mehmet_Taha_Ozcan_CV_TR.pdf?v=2" download><svg class="ic"><use href="#i-down"/></svg>CV'yi indir</a>
           <a class="btn" href="https://github.com/MtOzcan" target="_blank" rel="noopener"><svg class="ic f"><use href="#i-gh"/></svg>GitHub</a>
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.DTeam.ElementalLaneDefense" target="_blank" rel="noopener">Google Play<svg class="ic"><use href="#i-ext"/></svg></a>
         </div>
@@ -1098,17 +1086,13 @@ th.cap-h, td.cap-c { width: 40%; text-align: left; }
   $$('[data-set]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.set, true); }); });
 
   /* ----- theme ----- */
-  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var themeBtn = $('#theme');
-  function mode() { return root.dataset.theme || (mq && mq.matches ? 'dark' : 'light'); }
-  function paint() { var m = mode(); root.dataset.mode = m; themeBtn.setAttribute('aria-pressed', m === 'dark' ? 'true' : 'false'); }
+  function mode() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
+  function paint() { var m = mode(); root.dataset.mode = m; themeBtn.setAttribute('aria-pressed', m === 'light' ? 'true' : 'false'); }
   themeBtn.addEventListener('click', function () {
-    var t = mode() === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = t;
-    try { localStorage.setItem('theme', t); } catch (e) {}
+    if (mode() === 'dark') root.dataset.theme = 'light'; else delete root.dataset.theme;
     paint();
   });
-  if (mq && mq.addEventListener) mq.addEventListener('change', paint);
   paint();
 
   /* ----- mobile menu ----- */
